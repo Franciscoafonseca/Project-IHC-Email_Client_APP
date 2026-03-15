@@ -1,0 +1,94 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Estilo base para botoes padronizados -->
+    <Style x:Key="BaseButtonStyle" TargetType="Button">
+        <!-- Cor de fundo azul -->
+        <Setter Property="Background" Value="#4A90E2"/>
+        <!-- Texto branco -->
+        <Setter Property="Foreground" Value="White"/>
+        <!-- Texto semi-negrito -->
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <!-- Espaçamento interno do botao -->
+        <Setter Property="Padding" Value="8,4"/>
+        <!-- Margem externa entre botoes -->
+        <Setter Property="Margin" Value="5"/>
+        <!-- Sem borda visivel -->
+        <Setter Property="BorderThickness" Value="0"/>
+        <!-- Tamanho de letra -->
+        <Setter Property="FontSize" Value="14"/>
+        <!-- Cursor tipo "mao" ao passar por cima -->
+        <Setter Property="Cursor" Value="Hand"/>
+
+        <!-- Define como o botao e renderizado -->
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Estilo alternativo com trigger para hover, baseado no BaseButtonStyle -->
+    <Style x:Key="HoverButtonStyle" TargetType="Button" BasedOn="{StaticResource BaseButtonStyle}">
+        <Style.Triggers>
+            <!-- Muda a cor de fundo quando o rato estiver por cima -->
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#357ABD"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- Estilo para TextBoxs padrao -->
+    <Style x:Key="StandardTextBoxStyle" TargetType="TextBox">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Margin" Value="5"/>
+        <Setter Property="Padding" Value="5"/>
+        <Setter Property="BorderBrush" Value="#CCCCCC"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="MinWidth" Value="100"/>
+    </Style>
+
+    <!-- Estilo para ComboBox padrao -->
+    <Style x:Key="StandardComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Margin" Value="5"/>
+        <Setter Property="Padding" Value="4"/>
+        <Setter Property="BorderBrush" Value="#CCCCCC"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- Estilo para CheckBox padrao -->
+    <Style x:Key="StandardCheckBoxStyle" TargetType="CheckBox">
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Margin" Value="5"/>
+    </Style>
+
+    <!-- Estilo para os itens da ListView com triggers -->
+    <Style x:Key="EmailListItemStyle" TargetType="ListViewItem">
+        <!-- Espacamento e visual neutro -->
+        <Setter Property="Padding" Value="6"/>
+        <Setter Property="Margin" Value="2"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+
+        <Style.Triggers>
+            <!-- Quando o item estiver selecionado -->
+            <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Background" Value="#D0E7FF"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </Trigger>
+
+            <!-- Quando o email for importante (DataTrigger baseado na propriedade do ViewModel) -->
+            <DataTrigger Binding="{Binding IsImportant}" Value="True">
+                <Setter Property="Background" Value="#c27272"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+</ResourceDictionary>

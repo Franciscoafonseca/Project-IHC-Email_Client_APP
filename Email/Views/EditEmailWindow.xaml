@@ -1,0 +1,116 @@
+<Window x:Class="EmailClientApp.Views.EditEmailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Edit Email"
+        Height="550" Width="700"
+        MinHeight="500" MinWidth="700"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20" DataContext="{Binding}">
+
+            <Label Content="Sender:"/>
+            <TextBox Text="{Binding Sender, UpdateSourceTrigger=PropertyChanged}"
+                     IsEnabled="{Binding CanEdit}"
+                     Style="{StaticResource StandardTextBoxStyle}"/>
+
+            <Label Content="Recipients:"/>
+            <TextBox Text="{Binding RecipientsRaw, UpdateSourceTrigger=PropertyChanged}"
+                     IsEnabled="{Binding CanEdit}"
+                     Style="{StaticResource StandardTextBoxStyle}"/>
+
+            <Label Content="Subject:"/>
+            <TextBox Text="{Binding Subject, UpdateSourceTrigger=PropertyChanged}"
+                     IsEnabled="{Binding CanEdit}"
+                     Style="{StaticResource StandardTextBoxStyle}"/>
+
+            <Label Content="Content:"/>
+            <TextBox Text="{Binding Content, UpdateSourceTrigger=PropertyChanged}"
+                     Height="120"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     IsEnabled="{Binding CanEdit}"
+                     VerticalScrollBarVisibility="Auto"
+                     Style="{StaticResource StandardTextBoxStyle}"/>
+
+            <CheckBox Content="Important"
+                      IsChecked="{Binding IsImportant}"
+                      IsEnabled="{Binding CanEdit}"
+                      Style="{StaticResource StandardCheckBoxStyle}"
+                      Margin="0,10,0,0"/>
+
+            <Label Content="Attachments:" Margin="0,10,0,0"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Lista de anexos -->
+                <ListBox Grid.Column="0"
+             ItemsSource="{Binding Attachments}"
+             Height="90"
+             IsEnabled="{Binding CanEdit}"
+             Margin="0,0,5,0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding}" Width="400" TextWrapping="Wrap"/>
+                                <Button ToolTip="Remove Attachment"
+                            Command="{Binding DataContext.RemoveAttachmentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                            CommandParameter="{Binding}"
+                            Style="{StaticResource HoverButtonStyle}"
+                            Width="30" Height="30" Padding="0" Margin="5,0,0,0">
+                                    <Image Source="/Icons/remove.png" Width="16" Height="16"/>
+                                </Button>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Botao para adicionar anexo (icone apenas) -->
+                <Button Grid.Column="1"
+            Click="AddAttachment_Click"
+            ToolTip="Add Attachment"
+            Style="{StaticResource HoverButtonStyle}"
+            Width="40" Height="40"
+            Padding="0">
+                    <Image Source="/Icons/attachement.png" Width="20" Height="20"/>
+                </Button>
+            </Grid>
+
+            <!-- Botoes de acao -->
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Click="SaveChanges_Click"
+                        IsEnabled="{Binding CanEdit}"
+                        Height="40"
+                        Style="{StaticResource HoverButtonStyle}">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Image Source="/Icons/save.png" Width="20" Height="20" Margin="0,0,10,0"/>
+                        <TextBlock Text="Save Changes"/>
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="1"
+                        Click="Send_Click"
+                        IsEnabled="{Binding CanEdit}"
+                        Height="40"
+                        Style="{StaticResource HoverButtonStyle}"
+                        Margin="10,0,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <Image Source="/Icons/send.png" Width="20" Height="20" Margin="0,0,10,0"/>
+                        <TextBlock Text="Send"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

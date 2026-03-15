@@ -1,0 +1,138 @@
+﻿<Window x:Class="EmailClientApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:EmailClientApp.Views"
+        Title="Email Client"
+        Height="700" Width="1400"
+        MinHeight="500" MinWidth="1200"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+
+        <!-- Menu principal -->
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="File">
+                <MenuItem Header="Exit" Click="Exit_Click" />
+            </MenuItem>
+            <MenuItem Header="Message">
+                <MenuItem Header="New static" Command="{Binding AddStaticCommand}" />
+                <MenuItem Header="Edit static" Command="{Binding EditStaticCommand}" />
+                <Separator />
+                <MenuItem Header="New" Click="NewMessage_Click" />
+                <MenuItem Header="Edit" Command="{Binding EditCommand}" />
+                <MenuItem Header="Delete" Command="{Binding DeleteCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <!-- Barra de pesquisa -->
+        <!-- Barra de pesquisa no topo, centralizada -->
+        <Border DockPanel.Dock="Top" Padding="10">
+            <Grid>
+                <views:SearchControl x:Name="SearchBox"
+                             HorizontalAlignment="Center"
+                             VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Barra de pesquisa -->
+           
+            <!-- TreeView de pastas -->
+            <TreeView Grid.Row="1" Grid.Column="0"
+                      Name="MailboxTreeView"
+                      SelectedItemChanged="TreeView_SelectedItemChanged"
+                      Margin="5">
+                <TreeViewItem Header="Personal Mail">
+                    <TreeViewItem Header="Inbox" />
+                    <TreeViewItem Header="Sent" />
+                    <TreeViewItem Header="Drafts" />
+                    <TreeViewItem Header="Trash" />
+                    <TreeViewItem Header="Archive" />
+                </TreeViewItem>
+                <TreeViewItem Header="Work Mail">
+                    <TreeViewItem Header="Inbox" />
+                    <TreeViewItem Header="Sent" />
+                    <TreeViewItem Header="Drafts" />
+                    <TreeViewItem Header="Trash" />
+                    <TreeViewItem Header="Meetings" />
+                </TreeViewItem>
+            </TreeView>
+
+            <!-- Lista de emails -->
+            <ListView Grid.Row="1" Grid.Column="1"
+                      Name="EmailListView"
+                      ItemsSource="{Binding FilteredEmails}"
+                      SelectedItem="{Binding SelectedEmail}"
+                      MouseDoubleClick="EmailListView_MouseDoubleClick"
+                      ItemContainerStyle="{StaticResource EmailListItemStyle}"
+                      Margin="5">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="5">
+                            <TextBlock Text="{Binding Subject}" FontWeight="Bold" />
+                            <TextBlock Text="{Binding Sender}" FontStyle="Italic" />
+                            <TextBlock Text="{Binding Date}" FontSize="10" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <!-- Detalhes do email -->
+            <ScrollViewer Grid.Row="1" Grid.Column="2"
+                          VerticalScrollBarVisibility="Auto"
+                          Margin="5">
+                <StackPanel Margin="10">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedEmail}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+
+                    <TextBlock Text="Subject:" FontWeight="Bold" />
+                    <TextBlock Text="{Binding SelectedEmail.Subject}" />
+                    <TextBlock Text="Sender:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding SelectedEmail.Sender}" />
+                    <TextBlock Text="Recipients:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <TextBlock Text="{Binding SelectedEmail.RecipientList}" TextWrapping="Wrap"/>
+                    <TextBlock Text="Content:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <Border Height="150" BorderBrush="#DDD" BorderThickness="1">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <TextBlock Text="{Binding SelectedEmail.Content}" TextWrapping="Wrap" Padding="5"/>
+                        </ScrollViewer>
+                    </Border>
+
+                    <TextBlock Text="Attachments:" FontWeight="Bold" Margin="0,10,0,0"/>
+                    <ItemsControl ItemsSource="{Binding SelectedEmail.Attachments}" />
+
+                    <!-- Botão de marcar como importante -->
+                    <Button Command="{Binding ToggleImportanceCommand}"
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Left"
+                            Width="160" Height="35"
+                            Style="{StaticResource HoverButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <Image Source="/Icons/star.png" Width="20" Height="20" Margin="0,0,10,0"/>
+                            <TextBlock Text="Important"/>
+                        </StackPanel>
+                    </Button>
+
+                </StackPanel>
+            </ScrollViewer>
+
+        </Grid>
+    </DockPanel>
+</Window>

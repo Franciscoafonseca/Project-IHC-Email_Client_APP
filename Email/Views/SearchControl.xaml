@@ -1,0 +1,48 @@
+﻿<UserControl x:Class="EmailClientApp.Views.SearchControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Height="Auto" Width="Auto">
+    <StackPanel Orientation="Horizontal" Margin="10" VerticalAlignment="Center">
+
+        <!-- ComboBox da categoria -->
+        <ComboBox x:Name="CategoryComboBox"
+                  Width="130"
+                  Style="{StaticResource StandardComboBoxStyle}"
+                  Margin="0,0,10,0">
+            <ComboBoxItem Content="Subject"/>
+            <ComboBoxItem Content="Sender"/>
+            <ComboBoxItem Content="Recipient"/>
+        </ComboBox>
+
+        <!-- Caixa de texto da pesquisa -->
+        <TextBox x:Name="SearchTextBox"
+                 Width="180"
+                 Style="{StaticResource StandardTextBoxStyle}"
+                 Margin="0,0,10,0"/>
+
+        <!-- Botão Search -->
+        <Button Click="Search_Click"
+                Width="110"
+                Style="{StaticResource HoverButtonStyle}"
+                ToolTip="Search"
+                Padding="10,5"
+                Margin="0,0,10,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Image Source="/Icons/search.png" Width="16" Height="16" Margin="0,0,8,0"/>
+                <TextBlock Text="Search"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Botão Reset -->
+        <Button Click="Reset_Click"
+                Width="110"
+                Style="{StaticResource HoverButtonStyle}"
+                ToolTip="Reset Filter"
+                Padding="10,5">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Image Source="/Icons/reset.png" Width="16" Height="16" Margin="0,0,8,0"/>
+                <TextBlock Text="Reset"/>
+            </StackPanel>
+        </Button>
+    </StackPanel>
+</UserControl>
